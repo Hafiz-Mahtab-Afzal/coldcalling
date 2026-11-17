@@ -53,7 +53,10 @@ const FilterBar = ({ filters, countries, cities, categories, onChange, onReset }
   const [open, setOpen] = useState(false);
   const desktop = useIsDesktop();
 
-  const cityOptions = filters.country ? cities.filter((c) => c.country === filters.country) : cities;
+  const inCountry = filters.country ? cities.filter((c) => c.country === filters.country) : cities;
+  // 42 towns in one list is a scroll; the district narrows it first
+  const districts = [...new Set(inCountry.map((c) => c.district).filter(Boolean))].sort();
+  const cityOptions = filters.district ? inCountry.filter((c) => c.district === filters.district) : inCountry;
   const typeOptions = categories.filter((c) => c.sellable > 0);
 
   const selects = (
@@ -61,9 +64,23 @@ const FilterBar = ({ filters, countries, cities, categories, onChange, onReset }
       <Select
         label="Country"
         value={filters.country}
-        onChange={(v) => onChange({ country: v, city: '', category: '' })}
+        onChange={(v) => onChange({ country: v, district: '', city: '', category: '' })}
         options={[{ value: '', label: 'All countries' }, ...countries.map((c) => ({ value: c, label: c }))]}
       />
+      {districts.length > 1 && (
+        <Select
+          label="District"
+          value={filters.district}
+          onChange={(v) => onChange({ district: v, city: '', day: '', category: '' })}
+          options={[
+            { value: '', label: `All districts (${districts.length})` },
+            ...districts.map((d) => ({
+              value: d,
+              label: `${d} · ${inCountry.filter((c) => c.district === d).length}`,
+            })),
+          ]}
+        />
+      )}
       <Select
         label="City"
         value={filters.city}
@@ -98,12 +115,14 @@ const FilterBar = ({ filters, countries, cities, categories, onChange, onReset }
     </>
   );
 
-  const activeCount = ['country', 'city', 'category', 'website'].filter((k) => filters[k]).length;
+  const activeCount = ['country', 'district', 'city', 'category', 'website'].filter((k) => filters[k]).length;
 
   return (
     <section aria-label="Filters">
       <div className="flex items-end gap-2 lg:gap-2.5">
-        {desktop && <div className="grid flex-1 grid-cols-4 gap-2.5">{selects}</div>}
+        {desktop && (
+          <div className="grid flex-1 grid-cols-2 gap-2.5 xl:grid-cols-5">{selects}</div>
+        )}
 
         <Field label="Search" className="flex-1 lg:w-[260px] lg:flex-none">
           <span className="relative block w-full">

@@ -19,7 +19,16 @@ import ReportPanel from './components/ReportPanel';
 import TypesPanel from './components/TypesPanel';
 import './css/style.css';
 
-const EMPTY_FILTERS = { country: '', city: '', category: '', outcome: '', day: '', website: '', search: '' };
+const EMPTY_FILTERS = {
+  country: '',
+  district: '',
+  city: '',
+  category: '',
+  outcome: '',
+  day: '',
+  website: '',
+  search: '',
+};
 
 const App = ({ mode, onToggleMode }) => {
   const [view, setView] = useState('leads');
@@ -84,13 +93,17 @@ const App = ({ mode, onToggleMode }) => {
   const fetchCategories = useCallback(async () => {
     try {
       const { data } = await http.get(apis.filters, {
-        params: { country: filters.country || undefined, city: filters.city || undefined },
+        params: {
+          country: filters.country || undefined,
+          district: filters.district || undefined,
+          city: filters.city || undefined,
+        },
       });
       setCategories(data.categories || []);
     } catch {
       setCategories([]);
     }
-  }, [filters.country, filters.city]);
+  }, [filters.country, filters.district, filters.city]);
 
   const fetchLeads = useCallback(async () => {
     setLoading(true);
@@ -99,6 +112,7 @@ const App = ({ mode, onToggleMode }) => {
         params: {
           since: new Date(new Date().setHours(0, 0, 0, 0)).toISOString(),
           country: filters.country || undefined,
+          district: filters.district || undefined,
           city: filters.city || undefined,
           category: filters.category || undefined,
           outcome: filters.outcome || undefined,
@@ -126,6 +140,7 @@ const App = ({ mode, onToggleMode }) => {
     }
   }, [
     filters.country,
+    filters.district,
     filters.city,
     filters.category,
     filters.outcome,
@@ -166,7 +181,12 @@ const App = ({ mode, onToggleMode }) => {
   const fetchStats = useCallback(async () => {
     try {
       const { data } = await http.get(apis.stats, {
-        params: { city: filters.city || undefined, country: filters.country || undefined, month: month || undefined },
+        params: {
+          city: filters.city || undefined,
+          district: filters.district || undefined,
+          country: filters.country || undefined,
+          month: month || undefined,
+        },
       });
       setStats(data);
       setMonths(data.availableMonths || []);
@@ -283,8 +303,10 @@ const App = ({ mode, onToggleMode }) => {
     setPage(1);
   };
 
-  const activeFilters = ['country', 'city', 'category', 'outcome', 'day', 'website'].filter((k) => filters[k]).length;
-  const subtitle = `${filters.city || filters.country || 'All cities'} · ${
+  const activeFilters = ['country', 'district', 'city', 'category', 'outcome', 'day', 'website'].filter(
+    (k) => filters[k]
+  ).length;
+  const subtitle = `${filters.city || filters.district || filters.country || 'All cities'} · ${
     activeFilters || debouncedSearch ? `${total.toLocaleString('en-GB')} of ${scopeTotal.toLocaleString('en-GB')}` : `${total.toLocaleString('en-GB')} leads`
   }`;
 
