@@ -3,18 +3,12 @@ import { MdUnfoldMore, MdUnfoldLess } from 'react-icons/md';
 import { OUTCOMES } from '../lib/outcomes';
 import { num } from '../lib/format';
 
-const OutcomeTabs = ({ active, counts, total, onChange }) => {
+const OutcomeTabs = ({ active, counts, onChange }) => {
   const [expanded, setExpanded] = useState(false);
 
   const tabs = [
-    { value: '', label: 'All', chip: 'bg-card-2 text-ink border-line', dot: 'bg-ink-faint', count: total },
-    {
-      value: 'none',
-      label: 'Not called',
-      chip: 'bg-card-2 text-ink-muted border-line',
-      dot: 'bg-ink-faint',
-      count: counts.none ?? 0,
-    },
+    // the default list is what is still to call, so it counts the untouched leads
+    { value: '', label: 'To call', chip: 'bg-card-2 text-ink border-line', dot: 'bg-ink-faint', count: counts.none ?? 0 },
     ...OUTCOMES.map((o) => ({
       value: o.value,
       label: o.label,

@@ -386,7 +386,6 @@ const App = ({ mode, onToggleMode }) => {
             <OutcomeTabs
               active={filters.outcome}
               counts={counts}
-              total={scopeTotal}
               onChange={(outcome) => updateFilters({ outcome })}
             />
             <DayStrip days={days} active={filters.day} onChange={(day) => updateFilters({ day })} />
