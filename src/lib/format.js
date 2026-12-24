@@ -3,6 +3,15 @@ export const waLink = (phone) => {
   return digits ? `https://wa.me/${digits}` : '';
 };
 
+// Portuguese geographic numbers (21, 22, 26 and the rest of the 2 range) are
+// landlines, and a landline is never on WhatsApp, so the button only wastes a tap
+export const maybeWhatsApp = (phone, country) => {
+  const digits = (phone || '').replace(/[^\d]/g, '');
+  if (!digits) return false;
+  if (country !== 'Portugal') return true;
+  return !/^(?:351)?2/.test(digits);
+};
+
 export const telLink = (phone) => {
   const clean = (phone || '').replace(/\s+/g, '');
   return clean ? `tel:${clean}` : '';

@@ -6,7 +6,7 @@ import { MdOpenInNew, MdCall, MdStar, MdLock, MdPlace } from 'react-icons/md';
 import { FaWhatsapp } from 'react-icons/fa6';
 import OutcomeChecks from './OutcomeChecks';
 import { isDead } from '../lib/outcomes';
-import { mapsHref, num, siteHref, siteLabel, telLink, waLink } from '../lib/format';
+import { mapsHref, maybeWhatsApp, num, siteHref, siteLabel, telLink, waLink } from '../lib/format';
 
 const SURFACE = 'rgb(var(--card))';
 
@@ -122,17 +122,19 @@ const LeadsGrid = ({ rows, loading, total, page, pageSize, onPaginationChange, o
                   <MdCall size={14} />
                 </a>
               </Tooltip>
-              <Tooltip title="WhatsApp">
-                <a
-                  href={waLink(p.row.phone)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${iconLink} text-ok`}
-                  aria-label={`WhatsApp ${p.row.name}`}
-                >
-                  <FaWhatsapp size={14} />
-                </a>
-              </Tooltip>
+              {maybeWhatsApp(p.row.phone, p.row.country) && (
+                <Tooltip title="WhatsApp">
+                  <a
+                    href={waLink(p.row.phone)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${iconLink} text-ok`}
+                    aria-label={`WhatsApp ${p.row.name}`}
+                  >
+                    <FaWhatsapp size={14} />
+                  </a>
+                </Tooltip>
+              )}
             </div>
           );
         },
