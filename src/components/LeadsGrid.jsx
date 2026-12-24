@@ -122,19 +122,19 @@ const LeadsGrid = ({ rows, loading, total, page, pageSize, onPaginationChange, o
                   <MdCall size={14} />
                 </a>
               </Tooltip>
-              {maybeWhatsApp(p.row.phone, p.row.country) && (
-                <Tooltip title="WhatsApp">
-                  <a
-                    href={waLink(p.row.phone)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`${iconLink} text-ok`}
-                    aria-label={`WhatsApp ${p.row.name}`}
-                  >
-                    <FaWhatsapp size={14} />
-                  </a>
-                </Tooltip>
-              )}
+              <Tooltip
+                title={maybeWhatsApp(p.row.phone, p.row.country) ? 'WhatsApp' : 'Landline, often not on WhatsApp'}
+              >
+                <a
+                  href={waLink(p.row.phone)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${iconLink} text-ok${maybeWhatsApp(p.row.phone, p.row.country) ? '' : ' opacity-40'}`}
+                  aria-label={`WhatsApp ${p.row.name}`}
+                >
+                  <FaWhatsapp size={14} />
+                </a>
+              </Tooltip>
             </div>
           );
         },
